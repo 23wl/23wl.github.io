@@ -1,0 +1,18 @@
+# 23wl
+
+Independent developer based in Budapest, Hungary.
+
+## About
+Software engineering, web development, tooling, and open-source experiments.
+
+## Links
+- GitHub: https://github.com/23wl
+- Email: 23wl@proton.me
+- Discord: cjsqv
+- Instagram: @ericccc755
+- Telegram: https://t.me/wl23l
+
+## Pages
+- / : Home and publication index
+- /privacy.html : Privacy policy (draft)
+- /terms.html : Terms of service (draft)

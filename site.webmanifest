@@ -1,0 +1,12 @@
+{
+  "name": "23wl",
+  "short_name": "23wl",
+  "description": "Independent developer publication",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#EFE8D8",
+  "theme_color": "#EFE8D8",
+  "icons": [
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}
