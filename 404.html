@@ -289,7 +289,7 @@ tabs.forEach(t=>t.addEventListener('click',()=>{
     let newCastling=Object.assign({},castling);
     let newEp=-1;
     if(p.toLowerCase()==='p'){
-      if(m.ep){ nb[m.from] = '.'; /* remove captured pawn */ const capSq = m.from + (turn==='w'?8:-8); nb[capSq]='.'; }
+      if(m.ep){ nb[m.from] = '.'; /* remove captured pawn */ const capSq = m.to + (turn==='w'?8:-8); nb[capSq]='.'; }
       if(Math.abs(m.to-m.from)===16){ newEp = (m.from+m.to)/2; }
       const [tr]=rc(m.to);
       if((turn==='w'&&tr===0)||(turn==='b'&&tr===7)){ nb[m.to]=turn==='w'?'Q':'q'; }
@@ -424,11 +424,11 @@ tabs.forEach(t=>t.addEventListener('click',()=>{
     if(thinking) return;
     if(turn!=='w') return; // only player moves on white turn
     if(selected===null){
-      if(board[i]!=='. ' && color(board[i])==='w'){ selected=i; legalMoves=legalMovesFor(i); render(); }
+      if(board[i]!=='.' && color(board[i])==='w'){ selected=i; legalMoves=legalMovesFor(i); render(); }
     } else {
       const m=legalMoves.find(x=>x.to===i);
       if(m){ makeMove(m); }
-      else if(board[i]!=='. ' && color(board[i])==='w'){ selected=i; legalMoves=legalMovesFor(i); render(); }
+      else if(board[i]!=='.' && color(board[i])==='w'){ selected=i; legalMoves=legalMovesFor(i); render(); }
       else { selected=null; legalMoves=[]; render(); }
     }
   }
