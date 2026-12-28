@@ -1,0 +1,32 @@
+name: Move site files into public
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/move-site-to-public.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  move:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Move site files into public
+        run: |
+          set -euo pipefail
+          if [ ! -f index.html ]; then
+            echo 'Already moved'
+            exit 0
+          fi
+          mkdir -p public
+          git mv .nojekyll 404.html favicon.svg index.html llms.txt og-image.html og-image.png privacy.html robots.txt site.webmanifest sitemap.xml terms.html assets public/
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git commit -m 'Move site files into public/ for SillyDev hosting'
+          git rm .github/workflows/move-site-to-public.yml
+          git commit -m 'Remove temporary move workflow'
+          git push
